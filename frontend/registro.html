@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arctus - Criar conta</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a href="cadastro.html" class="voltar-home">← Voltar para login</a>
+      <h1>Arctus</h1>
+      <p class="subtitle">Criar novo usuário</p>
+    </header>
+
+    <section>
+      <form id="form-registro">
+        <label for="nome">Nome completo</label>
+        <input type="text" id="nome" name="nome" placeholder="Ex: João Silva" required>
+
+        <label for="especialidade">Especialidade</label>
+        <select id="especialidade" name="especialidade" required>
+          <option value="" disabled selected>Selecione a especialidade</option>
+          <option value="Angiologia">Angiologia</option>
+          <option value="Cardiologia">Cardiologia</option>
+          <option value="Dermatologia">Dermatologia</option>
+          <option value="Endocrinologia">Endocrinologia</option>
+          <option value="Gastroenterologia">Gastroenterologia</option>
+          <option value="Infectologia">Infectologia</option>
+          <option value="Neurologia">Neurologia</option>
+          <option value="Nutrição e Suplementos">Nutrição e Suplementos</option>
+          <option value="Ortopedia">Ortopedia</option>
+          <option value="Otorrinolaringologia">Otorrinolaringologia</option>
+          <option value="Psiquiatria">Psiquiatria</option>
+          <option value="Reumatologia">Reumatologia</option>
+          <option value="Urologia">Urologia</option>
+          <option value="outro">Outra (digitar)</option>
+        </select>
+        <input type="text" id="especialidade-outra" placeholder="Digite a especialidade" class="escondido">
+
+        <label for="usuario">Usuário</label>
+        <input type="text" id="usuario" name="usuario" placeholder="Ex: joao.silva" required>
+
+        <label for="senha">Senha</label>
+        <input type="password" id="senha" name="senha" placeholder="••••••••" minlength="4" required>
+
+        <label for="confirmar-senha">Confirmar senha</label>
+        <input type="password" id="confirmar-senha" name="confirmar-senha" placeholder="••••••••" minlength="4" required>
+
+        <button type="submit">Criar conta</button>
+      </form>
+      <div id="mensagem-registro" class="mensagem"></div>
+      <p class="link-secundario">Já tem uma conta? <a href="cadastro.html">Entrar</a></p>
+    </section>
+  </div>
+
+  <script src="registro.js"></script>
+</body>
+</html>

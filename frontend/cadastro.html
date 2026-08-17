@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arctus - Novo Pedido</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a href="index.html" class="voltar-home">← Início</a>
+      <h1>Arctus</h1>
+      <p class="subtitle">Área de pedidos</p>
+    </header>
+
+    <!-- TELA DE LOGIN -->
+    <section id="tela-login">
+      <form id="form-login">
+        <label for="usuario">Usuário</label>
+        <input type="text" id="usuario" name="usuario" placeholder="Ex: ana.beatriz" required>
+
+        <label for="senha">Senha</label>
+        <input type="password" id="senha" name="senha" placeholder="••••••••" required>
+
+        <button type="submit">Entrar</button>
+      </form>
+      <div id="mensagem-login" class="mensagem"></div>
+      <p class="link-secundario">Não possui cadastro? <a href="registro.html">Cadastre-se aqui</a></p>
+    </section>
+
+    <!-- TELA DE PEDIDO (só aparece depois do login) -->
+    <section id="tela-pedido" class="escondido">
+      <div class="barra-usuario">
+        <span>Auditor: <strong id="nome-auditor"></strong> <span id="especialidade-auditor" class="tag-especialidade"></span></span>
+        <button type="button" id="btn-sair" class="btn-link">Sair</button>
+      </div>
+
+      <form id="form-pedido">
+        <div class="itens-header">
+          <span>Selecione os remédios e as quantidades</span>
+          <input type="text" id="busca-remedio" class="busca-remedio" placeholder="Buscar remédio...">
+        </div>
+
+        <div id="lista-remedios">
+          <!-- Preenchido via JavaScript com os remédios cadastrados -->
+        </div>
+
+        <button type="submit">Enviar pedido</button>
+      </form>
+
+      <div id="mensagem-pedido" class="mensagem"></div>
+
+      <section class="lista-pedidos">
+        <h2>Pedidos enviados</h2>
+        <table id="tabela-pedidos">
+          <thead>
+            <tr>
+              <th>Pedido</th>
+              <th>Auditor</th>
+              <th>Remédio</th>
+              <th>Quantidade</th>
+              <th>Status</th>
+              <th>Data</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Preenchido via JavaScript -->
+          </tbody>
+        </table>
+      </section>
+    </section>
+  </div>
+
+  <!-- Modelo de uma linha de remédio com stepper de quantidade -->
+  <template id="template-linha-remedio">
+    <div class="linha-remedio">
+      <span class="nome-remedio"></span>
+      <div class="stepper">
+        <button type="button" class="btn-menos" aria-label="Diminuir quantidade">−</button>
+        <span class="valor-qtd">0</span>
+        <button type="button" class="btn-mais" aria-label="Aumentar quantidade">+</button>
+      </div>
+    </div>
+  </template>
+
+  <script src="cadastro.js"></script>
+</body>
+</html>
