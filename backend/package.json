@@ -1,7 +1,7 @@
 {
   "name": "arctus-backend",
   "version": "1.0.0",
-  "description": "Backend do sistema Arctus - login, catalogo de remedios e pedidos via JSON",
+  "description": "Backend do sistema Arctus - login, catalogo de remedios, pedidos e relatorios",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

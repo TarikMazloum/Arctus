@@ -20,7 +20,6 @@ const tabelaPedidosBody = document.querySelector('#tabela-pedidos tbody');
 
 // ================== LOGIN ==================
 
-// Ao abrir a página, verifica se já existe um auditor logado nesta aba
 function verificarSessao() {
   const sessao = sessionStorage.getItem('arctus_sessao');
   if (sessao) {
@@ -77,7 +76,6 @@ function entrarNaTelaDePedido(nomeAuditor, especialidade) {
 
 let catalogoRemedios = [];
 
-// Busca no backend os remédios cadastrados e monta uma linha com stepper para cada um
 async function carregarRemedios() {
   try {
     const response = await fetch(`${API_BASE}/remedios`);
@@ -90,7 +88,6 @@ async function carregarRemedios() {
 }
 
 function renderizarListaRemedios(remedios) {
-  // Guarda as quantidades já escolhidas antes de re-renderizar (ex: durante uma busca)
   const quantidadesAtuais = {};
   listaRemedios.querySelectorAll('.linha-remedio').forEach((linha) => {
     quantidadesAtuais[linha.dataset.remedioId] = linha.querySelector('.valor-qtd').textContent;
@@ -121,7 +118,6 @@ function renderizarListaRemedios(remedios) {
   });
 }
 
-// Filtra a lista de remédios enquanto o usuário digita na busca
 buscaRemedio.addEventListener('input', () => {
   const termo = buscaRemedio.value.trim().toLowerCase();
   const filtrados = catalogoRemedios.filter((r) => r.nome.toLowerCase().includes(termo));
@@ -136,7 +132,6 @@ formPedido.addEventListener('submit', async (event) => {
   const sessao = JSON.parse(sessionStorage.getItem('arctus_sessao') || '{}');
   const auditor = sessao.nome;
 
-  // Monta a lista de itens a partir das linhas com quantidade maior que zero
   const itens = [...listaRemedios.querySelectorAll('.linha-remedio')]
     .map((linha) => ({
       remedio_id: parseInt(linha.dataset.remedioId, 10),
@@ -187,7 +182,7 @@ function mostrarMensagem(elemento, texto, tipo) {
   }, 5000);
 }
 
-// ================== LISTA DE PEDIDOS ENVIADOS ==================
+// ================== LISTA DE PEDIDOS ENVIADOS (com ações) ==================
 
 async function carregarPedidos() {
   try {
@@ -196,24 +191,225 @@ async function carregarPedidos() {
 
     tabelaPedidosBody.innerHTML = '';
 
-    // Cada pedido tem vários itens (remédios) - uma linha na tabela por item
     pedidos.forEach((pedido) => {
       pedido.itens.forEach((item, index) => {
         const tr = document.createElement('tr');
+
+        let celulasIniciais = '';
+        if (index === 0) {
+          celulasIniciais = `
+            <td rowspan="${pedido.itens.length}">#${pedido.id}</td>
+            <td rowspan="${pedido.itens.length}">${pedido.auditor}</td>
+          `;
+        }
+
         tr.innerHTML = `
-          <td>${index === 0 ? '#' + pedido.id : ''}</td>
-          <td>${index === 0 ? pedido.auditor : ''}</td>
+          ${celulasIniciais}
           <td>${item.remedio}</td>
           <td>${item.quantidade}</td>
           <td><span class="badge-status badge-${item.status}">${item.status}</span></td>
-          <td>${index === 0 ? new Date(pedido.criado_em).toLocaleString('pt-BR') : ''}</td>
+          ${index === 0 ? `<td rowspan="${pedido.itens.length}">${new Date(pedido.criado_em).toLocaleString('pt-BR')}</td>` : ''}
         `;
+
+        // A coluna de ações também usa rowspan (só aparece uma vez por pedido)
+        if (index === 0) {
+          const tdAcoes = document.createElement('td');
+          tdAcoes.rowSpan = pedido.itens.length;
+          tdAcoes.className = 'celula-acoes';
+          tdAcoes.appendChild(criarBotaoAcao(pedido));
+          tr.appendChild(tdAcoes);
+        }
+
         tabelaPedidosBody.appendChild(tr);
       });
     });
   } catch (erro) {
     console.error('Erro ao carregar pedidos:', erro);
   }
+}
+
+// Cria o botão certo para cada pedido: "Projeto finalizado" ou "Gerar relatório"
+function criarBotaoAcao(pedido) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'btn-tabela';
+
+  if (pedido.finalizado_em) {
+    btn.textContent = 'Gerar relatório';
+    btn.classList.add('btn-relatorio');
+    btn.addEventListener('click', () => gerarRelatorioPDF(pedido));
+  } else {
+    btn.textContent = 'Projeto finalizado';
+    btn.classList.add('btn-finalizar');
+    btn.addEventListener('click', () => finalizarPedido(pedido.id, btn));
+  }
+
+  return btn;
+}
+
+// Marca o pedido como finalizado no backend (simula o robô terminando o trabalho)
+async function finalizarPedido(pedidoId, botao) {
+  botao.disabled = true;
+  botao.textContent = 'Finalizando...';
+
+  try {
+    const response = await fetch(`${API_BASE}/pedidos/${pedidoId}/finalizar`, {
+      method: 'PATCH'
+    });
+
+    if (!response.ok) {
+      const erro = await response.json().catch(() => ({}));
+      throw new Error(erro.erro || 'Não foi possível finalizar o pedido.');
+    }
+
+    // Recarrega a tabela inteira para já trocar o botão para "Gerar relatório"
+    carregarPedidos();
+
+  } catch (erro) {
+    console.error(erro);
+    botao.disabled = false;
+    botao.textContent = 'Projeto finalizado';
+    mostrarMensagem(mensagemPedidoDiv, erro.message || 'Erro ao finalizar o pedido.', 'erro');
+  }
+}
+
+// ================== GERAÇÃO DO RELATÓRIO EM PDF ==================
+
+function formatarDataBR(dataISO) {
+  return new Date(dataISO).toLocaleDateString('pt-BR');
+}
+
+// Calcula o tempo entre o pedido ser criado e ser finalizado, no formato HH:MM:SS
+function formatarDuracao(inicioISO, fimISO) {
+  const ms = new Date(fimISO) - new Date(inicioISO);
+  const totalSegundos = Math.max(0, Math.floor(ms / 1000));
+  const horas = Math.floor(totalSegundos / 3600);
+  const minutos = Math.floor((totalSegundos % 3600) / 60);
+  const segundos = totalSegundos % 60;
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${pad(horas)}:${pad(minutos)}:${pad(segundos)}`;
+}
+
+function gerarRelatorioPDF(pedido) {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ unit: 'pt', format: 'a4' });
+
+  const roxo = [74, 63, 143];
+  const laranja = [226, 98, 44];
+  const cinzaEscuro = [30, 30, 30];
+  const margemEsquerda = 40;
+  const larguraPagina = doc.internal.pageSize.getWidth();
+
+  const numeroPedido = String(pedido.id).padStart(9, '0');
+
+  // Faixa roxa com o título do relatório
+  let y = 50;
+  doc.setFillColor(...roxo);
+  doc.rect(0, y, larguraPagina, 55, 'F');
+  doc.setTextColor(255, 255, 255);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(18);
+  doc.text(`Relatório de processo nº ${numeroPedido}`, margemEsquerda, y + 35);
+
+  y += 95;
+
+  // Campos: Solicitante, Data da solicitação, Tempo de execução
+  doc.setFontSize(13);
+
+  const escreverCampo = (rotulo, valor) => {
+    doc.setTextColor(...laranja);
+    doc.setFont('helvetica', 'bold');
+    doc.text(rotulo, margemEsquerda, y);
+    const larguraRotulo = doc.getTextWidth(rotulo);
+
+    doc.setTextColor(...cinzaEscuro);
+    doc.setFont('helvetica', 'normal');
+    doc.text(valor, margemEsquerda + larguraRotulo + 8, y);
+
+    y += 26;
+  };
+
+  escreverCampo('Solicitante:', pedido.auditor);
+  escreverCampo('Data da solicitação:', formatarDataBR(pedido.criado_em));
+  escreverCampo(
+    'Tempo de execução:',
+    pedido.finalizado_em ? formatarDuracao(pedido.criado_em, pedido.finalizado_em) : 'Ainda não finalizado'
+  );
+
+  y += 4;
+  doc.setTextColor(...laranja);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(14);
+  doc.text('Remédios solicitados:', margemEsquerda, y);
+
+  y += 14;
+
+  // Tabela de produtos e quantidades
+  const linhasTabela = pedido.itens.map((item) => [item.remedio, String(item.quantidade)]);
+
+  doc.autoTable({
+    startY: y,
+    head: [['Produto', 'Quantidade']],
+    body: linhasTabela,
+    margin: { left: margemEsquerda, right: margemEsquerda },
+    styles: {
+      font: 'helvetica',
+      fontSize: 10,
+      cellPadding: 8,
+      lineColor: [30, 30, 30],
+      lineWidth: 0.75
+    },
+    headStyles: {
+      fillColor: roxo,
+      textColor: [255, 255, 255],
+      fontStyle: 'bold',
+      halign: 'center',
+      fontSize: 12
+    },
+    bodyStyles: {
+      textColor: cinzaEscuro
+    },
+    columnStyles: {
+      1: { halign: 'center', cellWidth: 100 }
+    },
+    theme: 'grid'
+  });
+
+  // Robozinho decorativo no canto inferior direito da página
+  const alturaPagina = doc.internal.pageSize.getHeight();
+  desenharRobozinho(doc, larguraPagina - 95, alturaPagina - 90);
+
+  doc.save(`relatorio-pedido-${numeroPedido}.pdf`);
+}
+
+// Desenha um pequeno robô de carrinho (estético), usando só formas vetoriais do jsPDF
+// - nada de imagem externa, então continua funcionando 100% offline
+function desenharRobozinho(doc, x, y) {
+  const roxoClaro = [139, 127, 216];
+
+  doc.setDrawColor(...roxoClaro);
+  doc.setFillColor(...roxoClaro);
+  doc.setLineWidth(1.3);
+
+  // Corpo do carrinho
+  doc.roundedRect(x, y, 42, 20, 3, 3, 'S');
+
+  // Rodas
+  doc.circle(x + 10, y + 23, 5, 'S');
+  doc.circle(x + 32, y + 23, 5, 'S');
+  doc.circle(x + 10, y + 23, 1.6, 'F');
+  doc.circle(x + 32, y + 23, 1.6, 'F');
+
+  // Painel/botão no corpo
+  doc.circle(x + 21, y + 10, 2.2, 'S');
+
+  // Braço robótico saindo do corpo
+  doc.line(x + 21, y, x + 21, y - 14);
+  doc.line(x + 21, y - 14, x + 36, y - 14);
+
+  // Garra (pinça) na ponta do braço
+  doc.line(x + 36, y - 14, x + 41, y - 9);
+  doc.line(x + 36, y - 14, x + 41, y - 19);
 }
 
 // Inicializa a página verificando se já existe login ativo

@@ -6,6 +6,7 @@ const {
   listarItensPendentes,
   buscarPedidoPorId,
   atualizarStatusItem,
+  finalizarPedido,
   listarRemedios,
   buscarRemedioPorId,
   validarLogin,
@@ -66,7 +67,6 @@ app.post('/api/usuarios', (req, res) => {
     return res.status(409).json({ erro: 'Esse nome de usuário já está em uso.' });
   }
 
-  // Nunca devolvemos a senha na resposta
   res.status(201).json({
     nome: usuarioCriado.nome,
     usuario: usuarioCriado.usuario,
@@ -83,12 +83,10 @@ app.get('/api/remedios', (req, res) => {
 app.post('/api/pedidos', (req, res) => {
   const { auditor, itens } = req.body;
 
-  // Validação do auditor
   if (!auditor || typeof auditor !== 'string' || auditor.trim().length === 0) {
     return res.status(400).json({ erro: 'Campo "auditor" é obrigatório e deve ser texto.' });
   }
 
-  // Validação da lista de itens
   if (!Array.isArray(itens) || itens.length === 0) {
     return res.status(400).json({ erro: 'É necessário informar ao menos um item em "itens".' });
   }
@@ -123,6 +121,18 @@ app.get('/api/pedidos/:id', (req, res) => {
   if (!pedido) {
     return res.status(404).json({ erro: 'Pedido não encontrado.' });
   }
+  res.json(pedido);
+});
+
+// PATCH /api/pedidos/:id/finalizar -> marca o pedido inteiro como finalizado
+// (simula o braço robótico concluindo o processo; usado para liberar o botão "Gerar relatório")
+app.patch('/api/pedidos/:id/finalizar', (req, res) => {
+  const pedido = finalizarPedido(req.params.id);
+
+  if (!pedido) {
+    return res.status(404).json({ erro: 'Pedido não encontrado.' });
+  }
+
   res.json(pedido);
 });
 

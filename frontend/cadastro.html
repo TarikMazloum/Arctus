@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="container">
+  <div class="container container-larga">
     <header>
       <a href="index.html" class="voltar-home">← Início</a>
       <h1>Arctus</h1>
@@ -53,21 +53,24 @@
 
       <section class="lista-pedidos">
         <h2>Pedidos enviados</h2>
-        <table id="tabela-pedidos">
-          <thead>
-            <tr>
-              <th>Pedido</th>
-              <th>Auditor</th>
-              <th>Remédio</th>
-              <th>Quantidade</th>
-              <th>Status</th>
-              <th>Data</th>
-            </tr>
-          </thead>
-          <tbody>
-            <!-- Preenchido via JavaScript -->
-          </tbody>
-        </table>
+        <div class="tabela-scroll">
+          <table id="tabela-pedidos">
+            <thead>
+              <tr>
+                <th>Pedido</th>
+                <th>Auditor</th>
+                <th>Remédio</th>
+                <th>Quantidade</th>
+                <th>Status</th>
+                <th>Data</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Preenchido via JavaScript -->
+            </tbody>
+          </table>
+        </div>
       </section>
     </section>
   </div>
@@ -83,6 +86,10 @@
       </div>
     </div>
   </template>
+
+  <!-- Bibliotecas para gerar o PDF do relatório (arquivos locais, funcionam offline) -->
+  <script src="vendor/jspdf.umd.min.js"></script>
+  <script src="vendor/jspdf.plugin.autotable.min.js"></script>
 
   <script src="cadastro.js"></script>
 </body>

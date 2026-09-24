@@ -842,6 +842,7 @@ function inserirPedido({ auditor, itens }) {
     id: dados.proximoPedidoId,
     auditor,
     criado_em: new Date().toISOString(),
+    finalizado_em: null,
     itens: itensCriados
   };
 
@@ -904,6 +905,24 @@ function atualizarStatusItem(pedidoId, itemId, status) {
   return item;
 }
 
+// Marca o pedido inteiro como finalizado (simula o braco robotico concluindo o processo):
+// registra o horario de termino e marca todos os itens como "concluido".
+function finalizarPedido(id) {
+  const dados = carregarDados();
+  const pedido = dados.pedidos.find((p) => p.id === Number(id));
+  if (!pedido) return null;
+
+  if (!pedido.finalizado_em) {
+    pedido.finalizado_em = new Date().toISOString();
+  }
+  pedido.itens.forEach((item) => {
+    item.status = 'concluido';
+  });
+
+  salvarDados(dados);
+  return pedido;
+}
+
 // Lista os remedios disponiveis para pedido
 function listarRemedios() {
   const dados = carregarDados();
@@ -957,6 +976,7 @@ module.exports = {
   listarItensPendentes,
   buscarPedidoPorId,
   atualizarStatusItem,
+  finalizarPedido,
   listarRemedios,
   buscarRemedioPorId,
   validarLogin,

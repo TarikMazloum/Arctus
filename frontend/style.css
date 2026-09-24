@@ -23,6 +23,10 @@ body {
   max-width: 720px;
 }
 
+.container-larga {
+  max-width: 900px;
+}
+
 header {
   text-align: center;
   margin-bottom: 32px;
@@ -287,6 +291,7 @@ button:hover {
   border-radius: 999px;
   font-size: 0.78rem;
   font-weight: bold;
+  white-space: nowrap;
 }
 
 .badge-pendente {
@@ -314,6 +319,10 @@ button:hover {
   color: #94a3b8;
 }
 
+.tabela-scroll {
+  overflow-x: auto;
+}
+
 table {
   width: 100%;
   border-collapse: collapse;
@@ -325,11 +334,43 @@ table {
 th, td {
   padding: 10px 12px;
   text-align: left;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   border-bottom: 1px solid #334155;
+  vertical-align: middle;
+  white-space: nowrap;
 }
 
 th {
   background: #0f172a;
   color: #38bdf8;
+}
+
+.celula-acoes {
+  text-align: center;
+}
+
+.btn-tabela {
+  margin: 0;
+  padding: 8px 12px;
+  font-size: 0.8rem;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.btn-finalizar {
+  background: #f59e0b;
+  color: #1c1917;
+}
+
+.btn-finalizar:hover {
+  background: #d97706;
+}
+
+.btn-relatorio {
+  background: #22c55e;
+  color: #052e16;
+}
+
+.btn-relatorio:hover {
+  background: #16a34a;
 }
