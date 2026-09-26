@@ -584,209 +584,203 @@ const REMEDIOS_INICIAIS = [
               }
             ];
 
-// Usuarios (auditores) iniciais (importados da planilha de auditores).
-// Todos comecam com a senha "1234" - troque depois em um sistema real.
-const USUARIOS_INICIAIS = [
+// Catalogo de AUDITORES (pessoas para quem os pedidos sao feitos).
+// Importante: auditores NAO fazem login no sistema - eles so aparecem
+// numa lista para o solicitante escolher "para qual auditor e esse pedido".
+const AUDITORES_INICIAIS = [
               {
-                "usuario": "ana.beatriz",
-                "senha": "1234",
+                "id": 1,
+                "matricula": "REP001",
                 "nome": "Ana Beatriz Carvalho",
-                "especialidade": "Neurologia",
-                "matricula": "REP001"
+                "especialidade": "Neurologia"
               },
               {
-                "usuario": "rafael.oliveira",
-                "senha": "1234",
+                "id": 2,
+                "matricula": "REP002",
                 "nome": "Rafael Oliveira Nunes",
-                "especialidade": "Neurologia",
-                "matricula": "REP002"
+                "especialidade": "Neurologia"
               },
               {
-                "usuario": "mariana.costa",
-                "senha": "1234",
+                "id": 3,
+                "matricula": "REP003",
                 "nome": "Mariana Costa Almeida",
-                "especialidade": "Neurologia",
-                "matricula": "REP003"
+                "especialidade": "Neurologia"
               },
               {
-                "usuario": "felipe.andrade",
-                "senha": "1234",
+                "id": 4,
+                "matricula": "REP004",
                 "nome": "Felipe Andrade Rocha",
-                "especialidade": "Neurologia",
-                "matricula": "REP004"
+                "especialidade": "Neurologia"
               },
               {
-                "usuario": "juliana.ferreira",
-                "senha": "1234",
+                "id": 5,
+                "matricula": "REP005",
                 "nome": "Juliana Ferreira Lima",
-                "especialidade": "Psiquiatria",
-                "matricula": "REP005"
+                "especialidade": "Psiquiatria"
               },
               {
-                "usuario": "bruno.henrique",
-                "senha": "1234",
+                "id": 6,
+                "matricula": "REP006",
                 "nome": "Bruno Henrique Souza",
-                "especialidade": "Psiquiatria",
-                "matricula": "REP006"
+                "especialidade": "Psiquiatria"
               },
               {
-                "usuario": "camila.ribeiro",
-                "senha": "1234",
+                "id": 7,
+                "matricula": "REP007",
                 "nome": "Camila Ribeiro Tavares",
-                "especialidade": "Psiquiatria",
-                "matricula": "REP007"
+                "especialidade": "Psiquiatria"
               },
               {
-                "usuario": "lucas.martins",
-                "senha": "1234",
+                "id": 8,
+                "matricula": "REP008",
                 "nome": "Lucas Martins Pereira",
-                "especialidade": "Gastroenterologia",
-                "matricula": "REP008"
+                "especialidade": "Gastroenterologia"
               },
               {
-                "usuario": "patricia.gomes",
-                "senha": "1234",
+                "id": 9,
+                "matricula": "REP009",
                 "nome": "Patrícia Gomes Barros",
-                "especialidade": "Gastroenterologia",
-                "matricula": "REP009"
+                "especialidade": "Gastroenterologia"
               },
               {
-                "usuario": "thiago.azevedo",
-                "senha": "1234",
+                "id": 10,
+                "matricula": "REP010",
                 "nome": "Thiago Azevedo Pinto",
-                "especialidade": "Gastroenterologia",
-                "matricula": "REP010"
+                "especialidade": "Gastroenterologia"
               },
               {
-                "usuario": "fernanda.lopes",
-                "senha": "1234",
+                "id": 11,
+                "matricula": "REP011",
                 "nome": "Fernanda Lopes Cardoso",
-                "especialidade": "Gastroenterologia",
-                "matricula": "REP011"
+                "especialidade": "Gastroenterologia"
               },
               {
-                "usuario": "rodrigo.mendes",
-                "senha": "1234",
+                "id": 12,
+                "matricula": "REP012",
                 "nome": "Rodrigo Mendes Farias",
-                "especialidade": "Urologia",
-                "matricula": "REP012"
+                "especialidade": "Urologia"
               },
               {
-                "usuario": "aline.santos",
-                "senha": "1234",
+                "id": 13,
+                "matricula": "REP013",
                 "nome": "Aline Santos Moreira",
-                "especialidade": "Urologia",
-                "matricula": "REP013"
+                "especialidade": "Urologia"
               },
               {
-                "usuario": "gustavo.teixeira",
-                "senha": "1234",
+                "id": 14,
+                "matricula": "REP014",
                 "nome": "Gustavo Teixeira Ramos",
-                "especialidade": "Urologia",
-                "matricula": "REP014"
+                "especialidade": "Urologia"
               },
               {
-                "usuario": "larissa.duarte",
-                "senha": "1234",
+                "id": 15,
+                "matricula": "REP015",
                 "nome": "Larissa Duarte Campos",
-                "especialidade": "Ortopedia",
-                "matricula": "REP015"
+                "especialidade": "Ortopedia"
               },
               {
-                "usuario": "vinicius.correia",
-                "senha": "1234",
+                "id": 16,
+                "matricula": "REP016",
                 "nome": "Vinícius Correia Braga",
-                "especialidade": "Ortopedia",
-                "matricula": "REP016"
+                "especialidade": "Ortopedia"
               },
               {
-                "usuario": "natalia.freitas",
-                "senha": "1234",
+                "id": 17,
+                "matricula": "REP017",
                 "nome": "Natália Freitas Xavier",
-                "especialidade": "Ortopedia",
-                "matricula": "REP017"
+                "especialidade": "Ortopedia"
               },
               {
-                "usuario": "eduardo.nogueira",
-                "senha": "1234",
+                "id": 18,
+                "matricula": "REP018",
                 "nome": "Eduardo Nogueira Pires",
-                "especialidade": "Otorrinolaringologia",
-                "matricula": "REP018"
+                "especialidade": "Otorrinolaringologia"
               },
               {
-                "usuario": "renata.vasconcelos",
-                "senha": "1234",
+                "id": 19,
+                "matricula": "REP019",
                 "nome": "Renata Vasconcelos Dias",
-                "especialidade": "Otorrinolaringologia",
-                "matricula": "REP019"
+                "especialidade": "Otorrinolaringologia"
               },
               {
-                "usuario": "marcelo.antunes",
-                "senha": "1234",
+                "id": 20,
+                "matricula": "REP020",
                 "nome": "Marcelo Antunes Feitosa",
-                "especialidade": "Reumatologia",
-                "matricula": "REP020"
+                "especialidade": "Reumatologia"
               },
               {
-                "usuario": "beatriz.cunha",
-                "senha": "1234",
+                "id": 21,
+                "matricula": "REP021",
                 "nome": "Beatriz Cunha Macedo",
-                "especialidade": "Reumatologia",
-                "matricula": "REP021"
+                "especialidade": "Reumatologia"
               },
               {
-                "usuario": "isabela.monteiro",
-                "senha": "1234",
+                "id": 22,
+                "matricula": "REP022",
                 "nome": "Isabela Monteiro Fonseca",
-                "especialidade": "Dermatologia",
-                "matricula": "REP022"
+                "especialidade": "Dermatologia"
               },
               {
-                "usuario": "gabriel.siqueira",
-                "senha": "1234",
+                "id": 23,
+                "matricula": "REP023",
                 "nome": "Gabriel Siqueira Prado",
-                "especialidade": "Endocrinologia",
-                "matricula": "REP023"
+                "especialidade": "Endocrinologia"
               },
               {
-                "usuario": "carolina.batista",
-                "senha": "1234",
+                "id": 24,
+                "matricula": "REP024",
                 "nome": "Carolina Batista Nunes",
-                "especialidade": "Nutrição e Suplementos",
-                "matricula": "REP024"
+                "especialidade": "Nutrição e Suplementos"
               },
               {
-                "usuario": "diego.ramos",
-                "senha": "1234",
+                "id": 25,
+                "matricula": "REP025",
                 "nome": "Diego Ramos Cavalcanti",
-                "especialidade": "Nutrição e Suplementos",
-                "matricula": "REP025"
+                "especialidade": "Nutrição e Suplementos"
               },
               {
-                "usuario": "priscila.araujo",
-                "senha": "1234",
+                "id": 26,
+                "matricula": "REP026",
                 "nome": "Priscila Araújo Bittencourt",
-                "especialidade": "Infectologia",
-                "matricula": "REP026"
+                "especialidade": "Infectologia"
               },
               {
-                "usuario": "andre.luiz",
-                "senha": "1234",
+                "id": 27,
+                "matricula": "REP027",
                 "nome": "André Luiz Pacheco",
-                "especialidade": "Cardiologia",
-                "matricula": "REP027"
+                "especialidade": "Cardiologia"
               },
               {
-                "usuario": "vanessa.melo",
-                "senha": "1234",
+                "id": 28,
+                "matricula": "REP028",
                 "nome": "Vanessa Melo Guimarães",
-                "especialidade": "Angiologia",
-                "matricula": "REP028"
+                "especialidade": "Angiologia"
               }
             ];
 
-// Cria o arquivo do banco na primeira vez que o servidor rodar,
-// ja com o catalogo de remedios e os usuarios (auditores) da planilha
+// SOLICITANTES sao os funcionarios da empresa que fazem login e registram
+// os pedidos em nome de um auditor. Comecam com a senha "1234" - troque
+// depois em um sistema real. Contas de exemplo, adicione outras pelo
+// proprio site (tela "Cadastre-se aqui").
+const SOLICITANTES_INICIAIS = [
+              {
+                "usuario": "jefferson.santos",
+                "senha": "1234",
+                "nome": "Jefferson Santos"
+              },
+              {
+                "usuario": "camila.ferreira",
+                "senha": "1234",
+                "nome": "Camila Ferreira"
+              },
+              {
+                "usuario": "admin",
+                "senha": "1234",
+                "nome": "Administrador"
+              }
+            ];
+
+// Cria o arquivo do banco na primeira vez que o servidor rodar
 function garantirArquivo() {
   if (!fs.existsSync(DB_FILE)) {
     fs.writeFileSync(
@@ -797,7 +791,8 @@ function garantirArquivo() {
           proximoPedidoId: 1,
           proximoItemId: 1,
           remedios: REMEDIOS_INICIAIS,
-          usuarios: USUARIOS_INICIAIS
+          auditores: AUDITORES_INICIAIS,
+          usuarios: SOLICITANTES_INICIAIS
         },
         null,
         2
@@ -816,11 +811,12 @@ function salvarDados(dados) {
   fs.writeFileSync(DB_FILE, JSON.stringify(dados, null, 2));
 }
 
-// Cria um novo pedido com um auditor e uma lista de itens.
-// Cada item chega como { remedio_id, quantidade }; aqui buscamos os dados
-// completos do remedio no catalogo (nome, dimensoes, peso) para guardar junto do pedido.
-function inserirPedido({ auditor, itens }) {
+// Cria um novo pedido: quem fez a solicitacao (solicitante, funcionario logado),
+// para qual auditor e (auditor_id, escolhido numa lista) e a lista de itens.
+function inserirPedido({ solicitante, auditor_id, itens }) {
   const dados = carregarDados();
+
+  const auditor = dados.auditores.find((a) => a.id === auditor_id);
 
   const itensCriados = itens.map((item) => {
     const remedioCatalogo = dados.remedios.find((r) => r.id === item.remedio_id);
@@ -840,7 +836,11 @@ function inserirPedido({ auditor, itens }) {
 
   const novoPedido = {
     id: dados.proximoPedidoId,
-    auditor,
+    solicitante,
+    auditor_id: auditor.id,
+    auditor: auditor.nome,
+    auditor_especialidade: auditor.especialidade,
+    auditor_matricula: auditor.matricula,
     criado_em: new Date().toISOString(),
     finalizado_em: null,
     itens: itensCriados
@@ -859,8 +859,7 @@ function listarPedidos() {
   return [...dados.pedidos].reverse();
 }
 
-// Lista os itens (remedios) ainda nao processados pelo robo,
-// ja achatados (um item por linha) e com dados do pedido/auditor junto
+// Lista os itens (remedios) ainda nao processados pelo robo
 function listarItensPendentes() {
   const dados = carregarDados();
   const itensPendentes = [];
@@ -870,6 +869,7 @@ function listarItensPendentes() {
       if (item.status === 'pendente') {
         itensPendentes.push({
           pedido_id: pedido.id,
+          solicitante: pedido.solicitante,
           auditor: pedido.auditor,
           item_id: item.id,
           remedio_id: item.remedio_id,
@@ -891,7 +891,7 @@ function buscarPedidoPorId(id) {
   return dados.pedidos.find((p) => p.id === Number(id)) || null;
 }
 
-// Atualiza o status de um item especifico dentro de um pedido (usado pelo braco robotico)
+// Atualiza o status de um item especifico dentro de um pedido
 function atualizarStatusItem(pedidoId, itemId, status) {
   const dados = carregarDados();
   const pedido = dados.pedidos.find((p) => p.id === Number(pedidoId));
@@ -905,8 +905,7 @@ function atualizarStatusItem(pedidoId, itemId, status) {
   return item;
 }
 
-// Marca o pedido inteiro como finalizado (simula o braco robotico concluindo o processo):
-// registra o horario de termino e marca todos os itens como "concluido".
+// Marca o pedido inteiro como finalizado (simula o braco robotico concluindo o processo)
 function finalizarPedido(id) {
   const dados = carregarDados();
   const pedido = dados.pedidos.find((p) => p.id === Number(id));
@@ -935,7 +934,19 @@ function buscarRemedioPorId(id) {
   return (dados.remedios || []).find((r) => r.id === Number(id)) || null;
 }
 
-// Confere usuario e senha; retorna os dados do auditor se for valido, ou null
+// Lista os auditores disponiveis (para escolher "para quem e o pedido")
+function listarAuditores() {
+  const dados = carregarDados();
+  return dados.auditores || [];
+}
+
+// Busca um auditor do catalogo pelo id
+function buscarAuditorPorId(id) {
+  const dados = carregarDados();
+  return (dados.auditores || []).find((a) => a.id === Number(id)) || null;
+}
+
+// Confere usuario e senha do SOLICITANTE (funcionario); retorna o nome se for valido
 function validarLogin(usuario, senha) {
   const dados = carregarDados();
   const usuarios = dados.usuarios || [];
@@ -944,15 +955,12 @@ function validarLogin(usuario, senha) {
   );
   if (!encontrado) return null;
 
-  return {
-    nome: encontrado.nome,
-    especialidade: encontrado.especialidade || null,
-    matricula: encontrado.matricula || null
-  };
+  return { nome: encontrado.nome };
 }
 
-// Cria um novo usuario. Retorna o usuario criado, ou null se o "usuario" ja existir.
-function criarUsuario({ nome, usuario, senha, especialidade }) {
+// Cria um novo solicitante (funcionario que vai logar no sistema).
+// Retorna o usuario criado, ou null se o "usuario" ja existir.
+function criarUsuario({ nome, usuario, senha }) {
   const dados = carregarDados();
   if (!dados.usuarios) {
     dados.usuarios = [];
@@ -963,7 +971,7 @@ function criarUsuario({ nome, usuario, senha, especialidade }) {
     return null;
   }
 
-  const novoUsuario = { usuario, senha, nome, especialidade, matricula: null };
+  const novoUsuario = { usuario, senha, nome };
   dados.usuarios.push(novoUsuario);
   salvarDados(dados);
 
@@ -979,6 +987,8 @@ module.exports = {
   finalizarPedido,
   listarRemedios,
   buscarRemedioPorId,
+  listarAuditores,
+  buscarAuditorPorId,
   validarLogin,
   criarUsuario
 };

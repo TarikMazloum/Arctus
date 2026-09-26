@@ -9,6 +9,8 @@ const {
   finalizarPedido,
   listarRemedios,
   buscarRemedioPorId,
+  listarAuditores,
+  buscarAuditorPorId,
   validarLogin,
   criarUsuario
 } = require('./database');
@@ -22,7 +24,7 @@ app.use(express.json());
 // (Opcional) serve os arquivos do frontend direto pelo backend
 // app.use(express.static('../frontend'));
 
-// POST /api/login -> confere usuário/senha e retorna os dados do auditor
+// POST /api/login -> confere usuário/senha do SOLICITANTE (funcionário) e retorna o nome
 app.post('/api/login', (req, res) => {
   const { usuario, senha } = req.body;
 
@@ -30,18 +32,18 @@ app.post('/api/login', (req, res) => {
     return res.status(400).json({ erro: 'Informe usuário e senha.' });
   }
 
-  const auditor = validarLogin(usuario, senha);
+  const solicitante = validarLogin(usuario, senha);
 
-  if (!auditor) {
+  if (!solicitante) {
     return res.status(401).json({ erro: 'Usuário ou senha inválidos.' });
   }
 
-  res.json(auditor);
+  res.json(solicitante);
 });
 
-// POST /api/usuarios -> cria um novo usuário (cadastro de auditor)
+// POST /api/usuarios -> cria um novo solicitante (funcionário que vai logar no sistema)
 app.post('/api/usuarios', (req, res) => {
-  const { nome, usuario, senha, especialidade } = req.body;
+  const { nome, usuario, senha } = req.body;
 
   if (!nome || typeof nome !== 'string' || nome.trim().length === 0) {
     return res.status(400).json({ erro: 'Campo "nome" é obrigatório.' });
@@ -52,26 +54,18 @@ app.post('/api/usuarios', (req, res) => {
   if (!senha || typeof senha !== 'string' || senha.length < 4) {
     return res.status(400).json({ erro: 'A senha precisa ter pelo menos 4 caracteres.' });
   }
-  if (!especialidade || typeof especialidade !== 'string' || especialidade.trim().length === 0) {
-    return res.status(400).json({ erro: 'Campo "especialidade" é obrigatório.' });
-  }
 
   const usuarioCriado = criarUsuario({
     nome: nome.trim(),
     usuario: usuario.trim().toLowerCase(),
-    senha,
-    especialidade: especialidade.trim()
+    senha
   });
 
   if (!usuarioCriado) {
     return res.status(409).json({ erro: 'Esse nome de usuário já está em uso.' });
   }
 
-  res.status(201).json({
-    nome: usuarioCriado.nome,
-    usuario: usuarioCriado.usuario,
-    especialidade: usuarioCriado.especialidade
-  });
+  res.status(201).json({ nome: usuarioCriado.nome, usuario: usuarioCriado.usuario });
 });
 
 // GET /api/remedios -> lista o catálogo de remédios disponíveis para pedido
@@ -79,12 +73,25 @@ app.get('/api/remedios', (req, res) => {
   res.json(listarRemedios());
 });
 
-// POST /api/pedidos -> recebe um novo pedido em JSON (auditor + lista de remedio_id/quantidade)
-app.post('/api/pedidos', (req, res) => {
-  const { auditor, itens } = req.body;
+// GET /api/auditores -> lista os auditores disponíveis (para escolher "para quem é o pedido")
+app.get('/api/auditores', (req, res) => {
+  res.json(listarAuditores());
+});
 
-  if (!auditor || typeof auditor !== 'string' || auditor.trim().length === 0) {
-    return res.status(400).json({ erro: 'Campo "auditor" é obrigatório e deve ser texto.' });
+// POST /api/pedidos -> cria um pedido: quem solicitou (funcionário logado),
+// para qual auditor (auditor_id) e a lista de remédios/quantidades
+app.post('/api/pedidos', (req, res) => {
+  const { solicitante, auditor_id, itens } = req.body;
+
+  if (!solicitante || typeof solicitante !== 'string' || solicitante.trim().length === 0) {
+    return res.status(400).json({ erro: 'Campo "solicitante" é obrigatório e deve ser texto.' });
+  }
+
+  if (!Number.isInteger(auditor_id)) {
+    return res.status(400).json({ erro: 'Campo "auditor_id" é obrigatório (escolha um auditor da lista).' });
+  }
+  if (!buscarAuditorPorId(auditor_id)) {
+    return res.status(400).json({ erro: `Auditor com id ${auditor_id} não existe no catálogo.` });
   }
 
   if (!Array.isArray(itens) || itens.length === 0) {
@@ -103,9 +110,9 @@ app.post('/api/pedidos', (req, res) => {
     }
   }
 
-  const pedidoCriado = inserirPedido({ auditor: auditor.trim(), itens });
+  const pedidoCriado = inserirPedido({ solicitante: solicitante.trim(), auditor_id, itens });
 
-  console.log('Novo pedido recebido:', pedidoCriado.id, '-', pedidoCriado.auditor);
+  console.log('Novo pedido recebido:', pedidoCriado.id, '- solicitante:', pedidoCriado.solicitante, '- auditor:', pedidoCriado.auditor);
 
   res.status(201).json(pedidoCriado);
 });
@@ -125,7 +132,6 @@ app.get('/api/pedidos/:id', (req, res) => {
 });
 
 // PATCH /api/pedidos/:id/finalizar -> marca o pedido inteiro como finalizado
-// (simula o braço robótico concluindo o processo; usado para liberar o botão "Gerar relatório")
 app.patch('/api/pedidos/:id/finalizar', (req, res) => {
   const pedido = finalizarPedido(req.params.id);
 

@@ -2,158 +2,145 @@
   "pedidos": [
     {
       "id": 1,
-      "auditor": "Ana Beatriz Carvalho",
-      "criado_em": "2026-09-24T20:28:09.262Z",
-      "finalizado_em": "2026-09-24T20:28:18.050Z",
+      "solicitante": "Administrador",
+      "auditor_id": 7,
+      "auditor": "Camila Ribeiro Tavares",
+      "auditor_especialidade": "Psiquiatria",
+      "auditor_matricula": "REP007",
+      "criado_em": "2026-09-26T14:23:54.360Z",
+      "finalizado_em": "2026-09-26T14:24:09.623Z",
       "itens": [
         {
           "id": 1,
-          "remedio_id": 10001,
-          "remedio": "ALOIS GOTAS 10MG/ML 15ML",
-          "dimensoes": "47x36x75mm",
-          "peso_kg": 0.061,
-          "quantidade": 2,
+          "remedio_id": 10002,
+          "remedio": "ARPADOL 400MG CX C/5 CP",
+          "dimensoes": "49x20x104mm",
+          "peso_kg": 0.017,
+          "quantidade": 4,
           "status": "concluido"
         },
         {
           "id": 2,
-          "remedio_id": 10008,
-          "remedio": "DONAREN RETARD 150MG CX C/5",
-          "dimensoes": "46x21x97mm",
+          "remedio_id": 10005,
+          "remedio": "DESOL 200UI/GT CX C/1 FR 2ML",
+          "dimensoes": "47x36x75mm",
+          "peso_kg": 0.038,
+          "quantidade": 3,
+          "status": "concluido"
+        },
+        {
+          "id": 3,
+          "remedio_id": 10017,
+          "remedio": "LONIUM 40MG CX C/5 CP",
+          "dimensoes": "49x20x104mm",
+          "peso_kg": 0.012,
+          "quantidade": 3,
+          "status": "concluido"
+        },
+        {
+          "id": 4,
+          "remedio_id": 10028,
+          "remedio": "TRATURIL 5,631G/8G CX C/1 ENV",
+          "dimensoes": "95x25x104mm",
+          "peso_kg": 0.026,
+          "quantidade": 4,
+          "status": "concluido"
+        },
+        {
+          "id": 5,
+          "remedio_id": 10040,
+          "remedio": "LITOCIT 15MEQ CX C/15CP",
+          "dimensoes": "56x54x110mm",
+          "peso_kg": 0.076,
+          "quantidade": 4,
+          "status": "concluido"
+        },
+        {
+          "id": 6,
+          "remedio_id": 10058,
+          "remedio": "FLANCOX 600MG CX C/2 CP",
+          "dimensoes": "49x20x104mm",
           "peso_kg": 0.015,
           "quantidade": 1,
           "status": "concluido"
         },
         {
-          "id": 3,
-          "remedio_id": 10013,
-          "remedio": "LACTOSIL 4.500 FCC ALU CX C/2 SACHES",
-          "dimensoes": "79x25x104mm",
-          "peso_kg": 0.02,
-          "quantidade": 6,
-          "status": "concluido"
-        },
-        {
-          "id": 4,
-          "remedio_id": 10024,
-          "remedio": "POSTEC POMADA 5G",
-          "dimensoes": "47x28x135mm",
-          "peso_kg": 0.024,
-          "quantidade": 10,
-          "status": "concluido"
-        },
-        {
-          "id": 5,
-          "remedio_id": 10051,
-          "remedio": "INSERIS XR 150MG CX C/10 CP",
-          "dimensoes": "53.5x25.5x110mm",
-          "peso_kg": 0.02,
-          "quantidade": 4,
-          "status": "concluido"
-        }
-      ]
-    },
-    {
-      "id": 2,
-      "auditor": "Ana Beatriz Carvalho",
-      "criado_em": "2026-09-24T20:31:36.850Z",
-      "finalizado_em": "2026-09-24T20:31:46.423Z",
-      "itens": [
-        {
-          "id": 6,
-          "remedio_id": 10000,
-          "remedio": "ALOIS 10MG CX C/7 CP",
-          "dimensoes": "72x25x115mm",
-          "peso_kg": 0.016,
-          "quantidade": 5,
-          "status": "concluido"
-        },
-        {
           "id": 7,
-          "remedio_id": 10003,
-          "remedio": "AZULFIN 500MG CX C/15 CP",
-          "dimensoes": "72x25x115mm",
-          "peso_kg": 0.036,
-          "quantidade": 3,
+          "remedio_id": 10059,
+          "remedio": "ZANIDIP 10MG C/5 CP",
+          "dimensoes": "49x20x104mm",
+          "peso_kg": 0.012,
+          "quantidade": 1,
           "status": "concluido"
         },
         {
           "id": 8,
-          "remedio_id": 10010,
-          "remedio": "LABIRIN 24MG CX C/15 CP",
+          "remedio_id": 10068,
+          "remedio": "TANDUO 0,4MG + 0,5MG CX C/4 CAPS",
           "dimensoes": "49x20x104mm",
           "peso_kg": 0.013,
-          "quantidade": 3,
+          "quantidade": 1,
           "status": "concluido"
         },
         {
           "id": 9,
-          "remedio_id": 10014,
-          "remedio": "LACTOSIL 4.500 FCC CX C/2 COMPRIMIDOS",
+          "remedio_id": 10069,
+          "remedio": "MIOSAN ODT 5MG CX C/ 2 CP OROD",
           "dimensoes": "49x20x104mm",
-          "peso_kg": 0.009,
-          "quantidade": 4,
+          "peso_kg": 0.011,
+          "quantidade": 1,
           "status": "concluido"
         },
         {
           "id": 10,
-          "remedio_id": 10022,
-          "remedio": "MIOSAN CAF 5/30 MG CX C/2 CP",
+          "remedio_id": 10070,
+          "remedio": "MIOSAN ODT 10MG CX C/ 2 CP OROD",
           "dimensoes": "49x20x104mm",
-          "peso_kg": 0.005,
-          "quantidade": 3,
+          "peso_kg": 0.011,
+          "quantidade": 1,
           "status": "concluido"
         },
         {
           "id": 11,
-          "remedio_id": 10027,
-          "remedio": "REUQUINOL 400MG CX C/6 CP",
-          "dimensoes": "72x25x115mm",
-          "peso_kg": 0.024,
-          "quantidade": 3,
+          "remedio_id": 10073,
+          "remedio": "LABIRIN XR 32MG CX C 5 CP",
+          "dimensoes": "55x25x115mm",
+          "peso_kg": 0.015,
+          "quantidade": 1,
           "status": "concluido"
         },
         {
           "id": 12,
-          "remedio_id": 10030,
-          "remedio": "UNOPROST 4MG CX C/ 15 CPR",
+          "remedio_id": 10093,
+          "remedio": "LURATT 20MG CX C10 CP",
+          "dimensoes": "49x20x104mm",
+          "peso_kg": 0.013,
+          "quantidade": 1,
+          "status": "concluido"
+        },
+        {
+          "id": 13,
+          "remedio_id": 10094,
+          "remedio": "LURATT 40MG CX C10 CP",
           "dimensoes": "49x20x104mm",
           "peso_kg": 0.014,
           "quantidade": 2,
           "status": "concluido"
         },
         {
-          "id": 13,
-          "remedio_id": 10037,
-          "remedio": "MOTILEX HA C2 CAPS",
-          "dimensoes": "49x20x104mm",
-          "peso_kg": 0.009,
-          "quantidade": 1,
-          "status": "concluido"
-        },
-        {
           "id": 14,
-          "remedio_id": 10061,
-          "remedio": "MECLIN JET 50MG CX C/2 CP MAST",
-          "dimensoes": "49x20x104mm",
-          "peso_kg": 0.013,
-          "quantidade": 3,
-          "status": "concluido"
-        },
-        {
-          "id": 15,
-          "remedio_id": 10074,
-          "remedio": "LABIRIN XR 48MG CX C 5 CP",
-          "dimensoes": "55x25x115mm",
-          "peso_kg": 0.016,
+          "remedio_id": 10095,
+          "remedio": "INSIT SOLUCAO ORAL 25MG/ML 18ML",
+          "dimensoes": "72x42x115mm",
+          "peso_kg": 0.057,
           "quantidade": 1,
           "status": "concluido"
         }
       ]
     }
   ],
-  "proximoPedidoId": 3,
-  "proximoItemId": 16,
+  "proximoPedidoId": 2,
+  "proximoItemId": 15,
   "remedios": [
     {
       "id": 10000,
@@ -732,202 +719,191 @@
       "peso_kg": 0.057
     }
   ],
+  "auditores": [
+    {
+      "id": 1,
+      "matricula": "REP001",
+      "nome": "Ana Beatriz Carvalho",
+      "especialidade": "Neurologia"
+    },
+    {
+      "id": 2,
+      "matricula": "REP002",
+      "nome": "Rafael Oliveira Nunes",
+      "especialidade": "Neurologia"
+    },
+    {
+      "id": 3,
+      "matricula": "REP003",
+      "nome": "Mariana Costa Almeida",
+      "especialidade": "Neurologia"
+    },
+    {
+      "id": 4,
+      "matricula": "REP004",
+      "nome": "Felipe Andrade Rocha",
+      "especialidade": "Neurologia"
+    },
+    {
+      "id": 5,
+      "matricula": "REP005",
+      "nome": "Juliana Ferreira Lima",
+      "especialidade": "Psiquiatria"
+    },
+    {
+      "id": 6,
+      "matricula": "REP006",
+      "nome": "Bruno Henrique Souza",
+      "especialidade": "Psiquiatria"
+    },
+    {
+      "id": 7,
+      "matricula": "REP007",
+      "nome": "Camila Ribeiro Tavares",
+      "especialidade": "Psiquiatria"
+    },
+    {
+      "id": 8,
+      "matricula": "REP008",
+      "nome": "Lucas Martins Pereira",
+      "especialidade": "Gastroenterologia"
+    },
+    {
+      "id": 9,
+      "matricula": "REP009",
+      "nome": "Patrícia Gomes Barros",
+      "especialidade": "Gastroenterologia"
+    },
+    {
+      "id": 10,
+      "matricula": "REP010",
+      "nome": "Thiago Azevedo Pinto",
+      "especialidade": "Gastroenterologia"
+    },
+    {
+      "id": 11,
+      "matricula": "REP011",
+      "nome": "Fernanda Lopes Cardoso",
+      "especialidade": "Gastroenterologia"
+    },
+    {
+      "id": 12,
+      "matricula": "REP012",
+      "nome": "Rodrigo Mendes Farias",
+      "especialidade": "Urologia"
+    },
+    {
+      "id": 13,
+      "matricula": "REP013",
+      "nome": "Aline Santos Moreira",
+      "especialidade": "Urologia"
+    },
+    {
+      "id": 14,
+      "matricula": "REP014",
+      "nome": "Gustavo Teixeira Ramos",
+      "especialidade": "Urologia"
+    },
+    {
+      "id": 15,
+      "matricula": "REP015",
+      "nome": "Larissa Duarte Campos",
+      "especialidade": "Ortopedia"
+    },
+    {
+      "id": 16,
+      "matricula": "REP016",
+      "nome": "Vinícius Correia Braga",
+      "especialidade": "Ortopedia"
+    },
+    {
+      "id": 17,
+      "matricula": "REP017",
+      "nome": "Natália Freitas Xavier",
+      "especialidade": "Ortopedia"
+    },
+    {
+      "id": 18,
+      "matricula": "REP018",
+      "nome": "Eduardo Nogueira Pires",
+      "especialidade": "Otorrinolaringologia"
+    },
+    {
+      "id": 19,
+      "matricula": "REP019",
+      "nome": "Renata Vasconcelos Dias",
+      "especialidade": "Otorrinolaringologia"
+    },
+    {
+      "id": 20,
+      "matricula": "REP020",
+      "nome": "Marcelo Antunes Feitosa",
+      "especialidade": "Reumatologia"
+    },
+    {
+      "id": 21,
+      "matricula": "REP021",
+      "nome": "Beatriz Cunha Macedo",
+      "especialidade": "Reumatologia"
+    },
+    {
+      "id": 22,
+      "matricula": "REP022",
+      "nome": "Isabela Monteiro Fonseca",
+      "especialidade": "Dermatologia"
+    },
+    {
+      "id": 23,
+      "matricula": "REP023",
+      "nome": "Gabriel Siqueira Prado",
+      "especialidade": "Endocrinologia"
+    },
+    {
+      "id": 24,
+      "matricula": "REP024",
+      "nome": "Carolina Batista Nunes",
+      "especialidade": "Nutrição e Suplementos"
+    },
+    {
+      "id": 25,
+      "matricula": "REP025",
+      "nome": "Diego Ramos Cavalcanti",
+      "especialidade": "Nutrição e Suplementos"
+    },
+    {
+      "id": 26,
+      "matricula": "REP026",
+      "nome": "Priscila Araújo Bittencourt",
+      "especialidade": "Infectologia"
+    },
+    {
+      "id": 27,
+      "matricula": "REP027",
+      "nome": "André Luiz Pacheco",
+      "especialidade": "Cardiologia"
+    },
+    {
+      "id": 28,
+      "matricula": "REP028",
+      "nome": "Vanessa Melo Guimarães",
+      "especialidade": "Angiologia"
+    }
+  ],
   "usuarios": [
     {
-      "usuario": "ana.beatriz",
+      "usuario": "jefferson.santos",
       "senha": "1234",
-      "nome": "Ana Beatriz Carvalho",
-      "especialidade": "Neurologia",
-      "matricula": "REP001"
+      "nome": "Jefferson Santos"
     },
     {
-      "usuario": "rafael.oliveira",
+      "usuario": "camila.ferreira",
       "senha": "1234",
-      "nome": "Rafael Oliveira Nunes",
-      "especialidade": "Neurologia",
-      "matricula": "REP002"
+      "nome": "Camila Ferreira"
     },
     {
-      "usuario": "mariana.costa",
+      "usuario": "admin",
       "senha": "1234",
-      "nome": "Mariana Costa Almeida",
-      "especialidade": "Neurologia",
-      "matricula": "REP003"
-    },
-    {
-      "usuario": "felipe.andrade",
-      "senha": "1234",
-      "nome": "Felipe Andrade Rocha",
-      "especialidade": "Neurologia",
-      "matricula": "REP004"
-    },
-    {
-      "usuario": "juliana.ferreira",
-      "senha": "1234",
-      "nome": "Juliana Ferreira Lima",
-      "especialidade": "Psiquiatria",
-      "matricula": "REP005"
-    },
-    {
-      "usuario": "bruno.henrique",
-      "senha": "1234",
-      "nome": "Bruno Henrique Souza",
-      "especialidade": "Psiquiatria",
-      "matricula": "REP006"
-    },
-    {
-      "usuario": "camila.ribeiro",
-      "senha": "1234",
-      "nome": "Camila Ribeiro Tavares",
-      "especialidade": "Psiquiatria",
-      "matricula": "REP007"
-    },
-    {
-      "usuario": "lucas.martins",
-      "senha": "1234",
-      "nome": "Lucas Martins Pereira",
-      "especialidade": "Gastroenterologia",
-      "matricula": "REP008"
-    },
-    {
-      "usuario": "patricia.gomes",
-      "senha": "1234",
-      "nome": "Patrícia Gomes Barros",
-      "especialidade": "Gastroenterologia",
-      "matricula": "REP009"
-    },
-    {
-      "usuario": "thiago.azevedo",
-      "senha": "1234",
-      "nome": "Thiago Azevedo Pinto",
-      "especialidade": "Gastroenterologia",
-      "matricula": "REP010"
-    },
-    {
-      "usuario": "fernanda.lopes",
-      "senha": "1234",
-      "nome": "Fernanda Lopes Cardoso",
-      "especialidade": "Gastroenterologia",
-      "matricula": "REP011"
-    },
-    {
-      "usuario": "rodrigo.mendes",
-      "senha": "1234",
-      "nome": "Rodrigo Mendes Farias",
-      "especialidade": "Urologia",
-      "matricula": "REP012"
-    },
-    {
-      "usuario": "aline.santos",
-      "senha": "1234",
-      "nome": "Aline Santos Moreira",
-      "especialidade": "Urologia",
-      "matricula": "REP013"
-    },
-    {
-      "usuario": "gustavo.teixeira",
-      "senha": "1234",
-      "nome": "Gustavo Teixeira Ramos",
-      "especialidade": "Urologia",
-      "matricula": "REP014"
-    },
-    {
-      "usuario": "larissa.duarte",
-      "senha": "1234",
-      "nome": "Larissa Duarte Campos",
-      "especialidade": "Ortopedia",
-      "matricula": "REP015"
-    },
-    {
-      "usuario": "vinicius.correia",
-      "senha": "1234",
-      "nome": "Vinícius Correia Braga",
-      "especialidade": "Ortopedia",
-      "matricula": "REP016"
-    },
-    {
-      "usuario": "natalia.freitas",
-      "senha": "1234",
-      "nome": "Natália Freitas Xavier",
-      "especialidade": "Ortopedia",
-      "matricula": "REP017"
-    },
-    {
-      "usuario": "eduardo.nogueira",
-      "senha": "1234",
-      "nome": "Eduardo Nogueira Pires",
-      "especialidade": "Otorrinolaringologia",
-      "matricula": "REP018"
-    },
-    {
-      "usuario": "renata.vasconcelos",
-      "senha": "1234",
-      "nome": "Renata Vasconcelos Dias",
-      "especialidade": "Otorrinolaringologia",
-      "matricula": "REP019"
-    },
-    {
-      "usuario": "marcelo.antunes",
-      "senha": "1234",
-      "nome": "Marcelo Antunes Feitosa",
-      "especialidade": "Reumatologia",
-      "matricula": "REP020"
-    },
-    {
-      "usuario": "beatriz.cunha",
-      "senha": "1234",
-      "nome": "Beatriz Cunha Macedo",
-      "especialidade": "Reumatologia",
-      "matricula": "REP021"
-    },
-    {
-      "usuario": "isabela.monteiro",
-      "senha": "1234",
-      "nome": "Isabela Monteiro Fonseca",
-      "especialidade": "Dermatologia",
-      "matricula": "REP022"
-    },
-    {
-      "usuario": "gabriel.siqueira",
-      "senha": "1234",
-      "nome": "Gabriel Siqueira Prado",
-      "especialidade": "Endocrinologia",
-      "matricula": "REP023"
-    },
-    {
-      "usuario": "carolina.batista",
-      "senha": "1234",
-      "nome": "Carolina Batista Nunes",
-      "especialidade": "Nutrição e Suplementos",
-      "matricula": "REP024"
-    },
-    {
-      "usuario": "diego.ramos",
-      "senha": "1234",
-      "nome": "Diego Ramos Cavalcanti",
-      "especialidade": "Nutrição e Suplementos",
-      "matricula": "REP025"
-    },
-    {
-      "usuario": "priscila.araujo",
-      "senha": "1234",
-      "nome": "Priscila Araújo Bittencourt",
-      "especialidade": "Infectologia",
-      "matricula": "REP026"
-    },
-    {
-      "usuario": "andre.luiz",
-      "senha": "1234",
-      "nome": "André Luiz Pacheco",
-      "especialidade": "Cardiologia",
-      "matricula": "REP027"
-    },
-    {
-      "usuario": "vanessa.melo",
-      "senha": "1234",
-      "nome": "Vanessa Melo Guimarães",
-      "especialidade": "Angiologia",
-      "matricula": "REP028"
+      "nome": "Administrador"
     }
   ]
 }

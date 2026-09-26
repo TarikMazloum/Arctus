@@ -18,7 +18,7 @@
     <section id="tela-login">
       <form id="form-login">
         <label for="usuario">Usuário</label>
-        <input type="text" id="usuario" name="usuario" placeholder="Ex: ana.beatriz" required>
+        <input type="text" id="usuario" name="usuario" placeholder="Ex: jefferson.santos" required>
 
         <label for="senha">Senha</label>
         <input type="password" id="senha" name="senha" placeholder="••••••••" required>
@@ -32,11 +32,16 @@
     <!-- TELA DE PEDIDO (só aparece depois do login) -->
     <section id="tela-pedido" class="escondido">
       <div class="barra-usuario">
-        <span>Auditor: <strong id="nome-auditor"></strong> <span id="especialidade-auditor" class="tag-especialidade"></span></span>
+        <span>Solicitante: <strong id="nome-solicitante"></strong></span>
         <button type="button" id="btn-sair" class="btn-link">Sair</button>
       </div>
 
       <form id="form-pedido">
+        <label for="select-auditor">Para qual auditor é este pedido?</label>
+        <select id="select-auditor" required>
+          <option value="" disabled selected>Selecione o auditor</option>
+        </select>
+
         <div class="itens-header">
           <span>Selecione os remédios e as quantidades</span>
           <input type="text" id="busca-remedio" class="busca-remedio" placeholder="Buscar remédio...">
@@ -58,6 +63,7 @@
             <thead>
               <tr>
                 <th>Pedido</th>
+                <th>Solicitante</th>
                 <th>Auditor</th>
                 <th>Remédio</th>
                 <th>Quantidade</th>
